@@ -25,7 +25,7 @@ import teleportPowerUp from './powerUps/teleportPowerUp.ts';
 import PowerUpFactory from './powerUps/powerUpFactory.ts'
 import PowerUpTicker from './powerUps/powerUpTicker.ts'
 import MomentumManager from './ship/movement/momentumManager.ts'
-import MovementMediator from './ship/movement/movementMediator.ts'
+import TranslationalMovementMediator from './ship/movement/translationalMovementMediator.ts'
 import SpeedLimiter from './ship/movement/speedLimiter.ts'
 import AxisToAccelerationMediator from './ship/movement/axisToAccelerationMediator.ts'
 import SmartYaw from './axes/smartYaw.ts'
@@ -184,7 +184,7 @@ const speedLimiter = new SpeedLimiter(0.5);
 //Momentum Manager
 const momentumManager = new MomentumManager(0.5, speedLimiter);
 //Movement Mediator 
-const movementMediator = new MovementMediator(momentumManager, mover, verticalMediator, horizontalMediator, forwardMediator, smartForward);
+const movementMediator = new TranslationalMovementMediator(momentumManager, mover, verticalMediator, horizontalMediator, forwardMediator, smartForward);
 
 //rotation:
 //rotation manager

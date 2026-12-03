@@ -12,7 +12,7 @@ import type SmartForward from "./smartForward";
  * as a world V3
  * and applies it to mover.
  */
-export default class MovementMediator implements Tickable {
+export default class TranslationalMovementMediator implements Tickable {
 
     private momentumManager: MomentumManager;
     private mover: Mover;
