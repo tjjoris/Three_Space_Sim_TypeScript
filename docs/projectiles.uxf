@@ -1,18 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <diagram program="umlet" version="15.1">
-  <zoom_level>6</zoom_level>
+  <zoom_level>9</zoom_level>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>414</x>
-      <y>486</y>
-      <w>60</w>
-      <h>78</h>
+      <x>576</x>
+      <y>792</y>
+      <w>90</w>
+      <h>117</h>
     </coordinates>
     <panel_attributes>Projectile
 -
 -mover
--transform
 -geometry
 -damage
 -
@@ -24,10 +23,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>360</x>
-      <y>336</y>
-      <w>288</w>
-      <h>102</h>
+      <x>414</x>
+      <y>441</y>
+      <w>432</w>
+      <h>153</h>
     </coordinates>
     <panel_attributes>ProjectileSpawner
 -
@@ -39,15 +38,15 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>288</x>
-      <y>174</y>
-      <w>126</w>
-      <h>84</h>
+      <x>306</x>
+      <y>198</y>
+      <w>189</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>Gun
 -
 -gunBlueprint
--gunTransform
+-gunMover
 -projectileSpawner
 -button
 -projectileStorage
@@ -58,10 +57,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>222</x>
-      <y>120</y>
-      <w>102</w>
-      <h>42</h>
+      <x>207</x>
+      <y>117</y>
+      <w>153</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>Inputer
 -
@@ -73,10 +72,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>300</x>
-      <y>42</y>
-      <w>78</w>
-      <h>54</h>
+      <x>324</x>
+      <y>0</y>
+      <w>117</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>Ticker
 -
@@ -88,10 +87,10 @@ tick()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>126</x>
-      <y>294</y>
-      <w>78</w>
-      <h>48</h>
+      <x>63</x>
+      <y>378</y>
+      <w>117</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>Button
 -
@@ -103,10 +102,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>348</x>
-      <y>90</y>
-      <w>18</w>
-      <h>96</h>
+      <x>396</x>
+      <y>72</y>
+      <w>27</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;140.0;10.0;10.0</additional_attributes>
@@ -114,10 +113,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>366</x>
-      <y>252</y>
-      <w>72</w>
-      <h>96</h>
+      <x>423</x>
+      <y>315</y>
+      <w>108</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>100.0;140.0;10.0;10.0</additional_attributes>
@@ -125,10 +124,10 @@ tick()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>108</x>
-      <y>498</y>
-      <w>132</w>
-      <h>156</h>
+      <x>36</x>
+      <y>684</y>
+      <w>198</w>
+      <h>234</h>
     </coordinates>
     <panel_attributes>ProjectileBlueprint
 -
@@ -146,10 +145,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>168</x>
-      <y>462</y>
-      <w>24</w>
-      <h>48</h>
+      <x>126</x>
+      <y>630</y>
+      <w>36</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;60.0;20.0;10.0</additional_attributes>
@@ -157,76 +156,82 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>444</x>
-      <y>432</y>
-      <w>18</w>
-      <h>66</h>
+      <x>540</x>
+      <y>585</y>
+      <w>108</w>
+      <h>225</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+    <additional_attributes>100.0;230.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>606</x>
-      <y>216</y>
-      <w>180</w>
-      <h>72</h>
+      <x>783</x>
+      <y>243</y>
+      <w>531</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>ProjectileCollisionChecker
 -
 -teamShips
 -projectileStorages
 -
-+tick()</panel_attributes>
++tick()
+-checkCollisions()
+-isColliding(shipMover, collisionRadius, projectileMover, collisionRadius): boolean
+-damamgeShip(shipHealth, projectile)
+-removeProjectile(projectile)</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>570</x>
-      <y>462</y>
-      <w>258</w>
-      <h>72</h>
+      <x>729</x>
+      <y>630</y>
+      <w>387</w>
+      <h>126</h>
     </coordinates>
     <panel_attributes>ProjectileStorage
 -
 -projectiles
 -
++tick
 +addProjectile(projectile)
 +removeProjectile(projectile)
-+getProjectileShapes():[{transform, radius, projectile}]</panel_attributes>
++getProjectileShapes():[{mover, radius, projectile}]
+-removeProjectile(projectile)</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>654</x>
-      <y>372</y>
-      <w>66</w>
-      <h>102</h>
+      <x>855</x>
+      <y>504</y>
+      <w>99</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;150.0;90.0;10.0</additional_attributes>
+    <additional_attributes>10.0;140.0;90.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>360</x>
-      <y>90</y>
-      <w>300</w>
-      <h>138</h>
+      <x>414</x>
+      <y>72</y>
+      <w>450</w>
+      <h>189</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>480.0;210.0;10.0;10.0</additional_attributes>
+    <additional_attributes>480.0;190.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>402</x>
-      <y>618</y>
-      <w>264</w>
-      <h>126</h>
+      <x>477</x>
+      <y>927</y>
+      <w>396</w>
+      <h>189</h>
     </coordinates>
     <panel_attributes>Mover
 -
@@ -244,21 +249,21 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>450</x>
-      <y>558</y>
-      <w>60</w>
-      <h>72</h>
+      <x>612</x>
+      <y>900</y>
+      <w>45</w>
+      <h>45</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>80.0;100.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;30.0;30.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>264</x>
-      <y>90</y>
-      <w>72</w>
-      <h>42</h>
+      <x>270</x>
+      <y>72</y>
+      <w>108</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;50.0;100.0;10.0</additional_attributes>
@@ -266,10 +271,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>138</x>
-      <y>156</y>
-      <w>162</w>
-      <h>150</h>
+      <x>81</x>
+      <y>171</y>
+      <w>243</w>
+      <h>225</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;230.0;250.0;10.0</additional_attributes>
@@ -277,10 +282,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>180</x>
-      <y>252</y>
-      <w>144</w>
-      <h>54</h>
+      <x>144</x>
+      <y>315</y>
+      <w>216</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;70.0;220.0;10.0</additional_attributes>
@@ -288,10 +293,10 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>372</x>
-      <y>252</y>
-      <w>252</w>
-      <h>222</h>
+      <x>432</x>
+      <y>315</y>
+      <w>378</w>
+      <h>333</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>400.0;350.0;10.0;10.0</additional_attributes>
@@ -299,14 +304,14 @@ tick()</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>114</x>
-      <y>372</y>
-      <w>114</w>
-      <h>96</h>
+      <x>45</x>
+      <y>495</y>
+      <w>171</w>
+      <h>144</h>
     </coordinates>
     <panel_attributes>GunBlueprint
 -
--chargeDuration
+-fireRate
 -capacitorCost
 -projectileBlueprint
 -
@@ -317,116 +322,99 @@ tick()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>162</x>
-      <y>252</y>
-      <w>174</w>
-      <h>132</h>
+      <x>117</x>
+      <y>315</y>
+      <w>261</w>
+      <h>198</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;200.0;270.0;10.0</additional_attributes>
   </element>
   <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>264</x>
-      <y>768</y>
-      <w>96</w>
-      <h>72</h>
-    </coordinates>
-    <panel_attributes>Transform
--
--pos:Vector3
--rotation:Vector3
--
-+GetPos()
-+GetRotation</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
-      <x>282</x>
-      <y>252</y>
-      <w>60</w>
-      <h>528</h>
+      <x>360</x>
+      <y>315</y>
+      <w>162</w>
+      <h>630</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;860.0;80.0;10.0</additional_attributes>
+    <additional_attributes>160.0;680.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>936</x>
-      <y>330</y>
-      <w>216</w>
-      <h>60</h>
+      <x>1278</x>
+      <y>432</y>
+      <w>360</w>
+      <h>90</h>
     </coordinates>
     <panel_attributes>TeamShips
 -
 +ships
 -
-+getCollisionShapes():[{transform, radius, ship}]
++getCollisionShapes():[{mover, collisionRadius, ship}]
 </panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>744</x>
-      <y>282</y>
-      <w>222</w>
-      <h>60</h>
+      <x>990</x>
+      <y>378</y>
+      <w>333</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>350.0;80.0;10.0;10.0</additional_attributes>
+    <additional_attributes>350.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>672</x>
-      <y>330</y>
-      <w>246</w>
-      <h>48</h>
+      <x>882</x>
+      <y>432</y>
+      <w>369</w>
+      <h>81</h>
     </coordinates>
     <panel_attributes>TeamProjectileStorers
 -
 -projectileStorers
 -
-+getProjectileShapes():[{transoform, radius, projectile}]
-</panel_attributes>
++getProjectileShapes():[{mover, collisionRadius, projectile}]
+-removeProjectile(projectile)</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>708</x>
-      <y>282</y>
-      <w>48</w>
-      <h>60</h>
+      <x>936</x>
+      <y>378</y>
+      <w>72</w>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>60.0;80.0;10.0;10.0</additional_attributes>
+    <additional_attributes>60.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>324</x>
-      <y>738</y>
-      <w>144</w>
-      <h>42</h>
+      <x>414</x>
+      <y>72</y>
+      <w>423</w>
+      <h>576</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>450.0;620.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>639</x>
+      <y>747</y>
+      <w>216</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
     <additional_attributes>10.0;50.0;220.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>312</x>
-      <y>558</y>
-      <w>120</w>
-      <h>222</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;350.0;180.0;10.0</additional_attributes>
   </element>
 </diagram>
