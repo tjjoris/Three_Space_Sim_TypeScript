@@ -1,7 +1,7 @@
 import AxisToAccelerationMediator from "./axisToAccelerationMediator"
 import type Mover from "./mover";
 import * as THREE from "three";
-import type Tickable from "../../game/tickable";
+import type Tickable from "../game/tickable";
 export default class RotationMediator implements Tickable {
     private pitchMediator: AxisToAccelerationMediator;
     private rollMediator: AxisToAccelerationMediator;

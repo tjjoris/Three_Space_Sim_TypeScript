@@ -1,7 +1,7 @@
 import Mover from "./mover";
-import Axis from "../../axes/axis";
-import type Tickable from "../../game/tickable";
-import SmartYaw from "../../axes/smartYaw";
+import Axis from "../axes/axis";
+import type Tickable from "../game/tickable";
+import SmartYaw from "../axes/smartYaw";
 import DesiredAxis from "./desiredAxis";
 import type Jerker from "./Jerker";
 

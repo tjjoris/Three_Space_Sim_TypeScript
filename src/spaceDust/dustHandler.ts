@@ -1,5 +1,5 @@
 import Dust from './dust';
-import Mover from '../ship/movement/mover'
+import Mover from '../movement/mover'
 import * as THREE from 'three';
 import type Tickable from '../game/tickable'
 

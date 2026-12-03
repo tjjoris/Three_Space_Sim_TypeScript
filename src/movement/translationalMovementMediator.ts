@@ -1,7 +1,7 @@
 import Mover from "./mover";
 // import AxialThrust from "./axialThrust";
 import MomentumManager from "./momentumManager";
-import type Tickable from "../../game/tickable";
+import type Tickable from "../game/tickable";
 // import calculateSmartForward from "./smartForward";
 import type AxisToAccelerationMediator from "./axisToAccelerationMediator";
 import type SmartForward from "./smartForward";

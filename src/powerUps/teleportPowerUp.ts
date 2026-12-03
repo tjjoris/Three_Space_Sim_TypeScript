@@ -1,4 +1,4 @@
-import Mover from "../ship/movement/mover";
+import Mover from "../movement/mover";
 import * as THREE from "three";
 import type PowerUp from "./powerUp";
 

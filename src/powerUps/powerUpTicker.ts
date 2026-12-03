@@ -1,4 +1,4 @@
-import Mover from "../ship/movement/mover";
+import Mover from "../movement/mover";
 import PowerUp from "./powerUp";
 import teleportPowerUp from "./teleportPowerUp";
 import type Tickable from "../game/tickable";
