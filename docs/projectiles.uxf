@@ -5,7 +5,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>540</x>
-      <y>1053</y>
+      <y>954</y>
       <w>90</w>
       <h>117</h>
     </coordinates>
@@ -24,7 +24,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>378</x>
-      <y>702</y>
+      <y>603</y>
       <w>432</w>
       <h>153</h>
     </coordinates>
@@ -32,14 +32,14 @@
 -
 -projectileBlueprint
 -
-+spawnProjectile(playerId, gunTransform, projectileBlueprint):Projectile</panel_attributes>
++spawnProjectile(playerIdOfSpawner, gunTransform, projectileBlueprint):Projectile</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>270</x>
-      <y>441</y>
+      <y>342</y>
       <w>234</w>
       <h>180</h>
     </coordinates>
@@ -62,7 +62,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>108</x>
-      <y>369</y>
+      <y>270</y>
       <w>153</w>
       <h>63</h>
     </coordinates>
@@ -77,7 +77,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>324</x>
-      <y>99</y>
+      <y>0</y>
       <w>171</w>
       <h>117</h>
     </coordinates>
@@ -94,7 +94,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>27</x>
-      <y>639</y>
+      <y>540</y>
       <w>117</w>
       <h>72</h>
     </coordinates>
@@ -109,7 +109,7 @@
     <id>Relation</id>
     <coordinates>
       <x>360</x>
-      <y>207</y>
+      <y>108</y>
       <w>63</w>
       <h>252</h>
     </coordinates>
@@ -120,7 +120,7 @@
     <id>Relation</id>
     <coordinates>
       <x>387</x>
-      <y>612</y>
+      <y>513</y>
       <w>108</w>
       <h>108</h>
     </coordinates>
@@ -131,7 +131,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>0</x>
-      <y>945</y>
+      <y>846</y>
       <w>198</w>
       <h>234</h>
     </coordinates>
@@ -152,7 +152,7 @@
     <id>Relation</id>
     <coordinates>
       <x>90</x>
-      <y>891</y>
+      <y>792</y>
       <w>36</w>
       <h>72</h>
     </coordinates>
@@ -163,7 +163,7 @@
     <id>Relation</id>
     <coordinates>
       <x>504</x>
-      <y>846</y>
+      <y>747</y>
       <w>108</w>
       <h>225</h>
     </coordinates>
@@ -174,7 +174,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>747</x>
-      <y>504</y>
+      <y>405</y>
       <w>531</w>
       <h>144</h>
     </coordinates>
@@ -193,10 +193,10 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>693</x>
-      <y>891</y>
+      <x>828</x>
+      <y>729</y>
       <w>387</w>
-      <h>126</h>
+      <h>117</h>
     </coordinates>
     <panel_attributes>ProjectileStorage
 -
@@ -205,26 +205,14 @@
 +tick
 +addProjectile(projectile)
 +removeProjectile(projectile)
-+getProjectileShapes():[{mover, radius, projectile}]
--removeProjectile(projectile)</panel_attributes>
++getProjectileShapes():[{mover, collisionRadius, projectile}]</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>819</x>
-      <y>765</y>
-      <w>99</w>
-      <h>144</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;140.0;90.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
       <x>441</x>
-      <y>207</y>
+      <y>108</y>
       <w>387</w>
       <h>315</h>
     </coordinates>
@@ -235,7 +223,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>441</x>
-      <y>1188</y>
+      <y>1089</y>
       <w>396</w>
       <h>189</h>
     </coordinates>
@@ -256,7 +244,7 @@
     <id>Relation</id>
     <coordinates>
       <x>576</x>
-      <y>1161</y>
+      <y>1062</y>
       <w>45</w>
       <h>45</h>
     </coordinates>
@@ -267,7 +255,7 @@
     <id>Relation</id>
     <coordinates>
       <x>171</x>
-      <y>207</y>
+      <y>108</y>
       <w>207</w>
       <h>180</h>
     </coordinates>
@@ -278,7 +266,7 @@
     <id>Relation</id>
     <coordinates>
       <x>45</x>
-      <y>423</y>
+      <y>324</y>
       <w>180</w>
       <h>234</h>
     </coordinates>
@@ -289,7 +277,7 @@
     <id>Relation</id>
     <coordinates>
       <x>108</x>
-      <y>612</y>
+      <y>513</y>
       <w>216</w>
       <h>45</h>
     </coordinates>
@@ -300,18 +288,18 @@
     <id>Relation</id>
     <coordinates>
       <x>396</x>
-      <y>612</y>
-      <w>378</w>
-      <h>297</h>
+      <y>513</y>
+      <w>513</w>
+      <h>234</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>400.0;310.0;10.0;10.0</additional_attributes>
+    <additional_attributes>550.0;240.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>9</x>
-      <y>756</y>
+      <y>657</y>
       <w>171</w>
       <h>144</h>
     </coordinates>
@@ -329,7 +317,7 @@
     <id>Relation</id>
     <coordinates>
       <x>81</x>
-      <y>612</y>
+      <y>513</y>
       <w>261</w>
       <h>162</h>
     </coordinates>
@@ -340,7 +328,7 @@
     <id>Relation</id>
     <coordinates>
       <x>324</x>
-      <y>612</y>
+      <y>513</y>
       <w>162</w>
       <h>594</h>
     </coordinates>
@@ -351,7 +339,7 @@
     <id>UMLClass</id>
     <coordinates>
       <x>1242</x>
-      <y>693</y>
+      <y>594</y>
       <w>360</w>
       <h>90</h>
     </coordinates>
@@ -367,7 +355,7 @@
     <id>Relation</id>
     <coordinates>
       <x>954</x>
-      <y>639</y>
+      <y>540</y>
       <w>333</w>
       <h>72</h>
     </coordinates>
@@ -375,71 +363,54 @@
     <additional_attributes>350.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>846</x>
-      <y>693</y>
-      <w>369</w>
-      <h>81</h>
-    </coordinates>
-    <panel_attributes>TeamProjectileStorers
--
--projectileStorers
--
-+getProjectileShapes():[{mover, collisionRadius, projectile}]
--removeProjectile(projectile)</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
       <x>900</x>
-      <y>639</y>
-      <w>72</w>
-      <h>72</h>
+      <y>540</y>
+      <w>108</w>
+      <h>207</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>60.0;60.0;10.0;10.0</additional_attributes>
+    <additional_attributes>100.0;210.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>414</x>
-      <y>207</y>
-      <w>387</w>
-      <h>702</h>
+      <y>108</y>
+      <w>522</w>
+      <h>639</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>410.0;760.0;10.0;10.0</additional_attributes>
+    <additional_attributes>560.0;690.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>603</x>
-      <y>1008</y>
-      <w>216</w>
-      <h>63</h>
+      <y>837</y>
+      <w>351</w>
+      <h>135</h>
     </coordinates>
     <panel_attributes>lt=&lt;-</panel_attributes>
-    <additional_attributes>10.0;50.0;220.0;10.0</additional_attributes>
+    <additional_attributes>10.0;130.0;370.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>648</x>
-      <y>288</y>
+      <y>189</y>
       <w>594</w>
       <h>72</h>
     </coordinates>
-    <panel_attributes>Remove ProjectileStorge and have a reference to player in projectileStorers
-think of all entities working together</panel_attributes>
+    <panel_attributes>think of all entities working together</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>279</x>
-      <y>918</y>
+      <y>819</y>
       <w>90</w>
       <h>27</h>
     </coordinates>
@@ -450,7 +421,7 @@ think of all entities working together</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>297</x>
-      <y>846</y>
+      <y>747</y>
       <w>135</w>
       <h>90</h>
     </coordinates>
@@ -461,7 +432,7 @@ think of all entities working together</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>45</x>
-      <y>486</y>
+      <y>387</y>
       <w>90</w>
       <h>27</h>
     </coordinates>
@@ -472,7 +443,7 @@ think of all entities working together</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>108</x>
-      <y>423</y>
+      <y>324</y>
       <w>45</w>
       <h>81</h>
     </coordinates>
