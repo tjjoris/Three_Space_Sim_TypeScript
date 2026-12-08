@@ -15,7 +15,7 @@ import * as THREE from 'three';
 
 export default class Projectile implements Tickable{
     private damage: number = 10;
-    private speed: number = 5;
+    private speed: number = -5;
     private mover: Mover
 
     public constructor (mover: Mover) {

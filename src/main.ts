@@ -272,6 +272,26 @@ teleportPowerUp(powerUps[0], mover, 5);
 const powerUpTicker = new PowerUpTicker(mover, 1);
 powerUpTicker.addPowerUp(powerUps[0]);
 
+
+/*
+ * shoot a projectile
+ */
+import Projectile from "./projectiles/projectile";
+import ProjectileMeshRig from "./projectiles/projectileMeshRig";
+const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
+const projectileColour = 0xFF0000;
+const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
+const projectileMesh = new THREE.Mesh(projectileGeometry, projectileMaterial);
+projectileMesh.position.copy(new THREE.Vector3(0,0,0));
+const projectileMover = new Mover();
+const projectile = new Projectile(projectileMover);
+const projectileMeshRig = new ProjectileMeshRig(projectileMover, projectileMesh);
+scene.add(projectileMesh);
+
+
+/*
+ * the ticker
+ */
 const ticker: Ticker = new Ticker();
 ticker.addTickable(leftVJoyUpdater as Tickable);
 ticker.addTickable(rightVJoyUpdater as Tickable);
@@ -283,6 +303,9 @@ ticker.addTickable(dustHandler as Tickable);
 ticker.addTickable(powerUpTicker as Tickable);
 //add bindings ticker from inputs factory.
 ticker.addTickable(inputsFactory.getBindingsTicker() as Tickable);
+//projectile tickers
+ticker.addTickable(projectile as Tickable);
+ticker.addTickable(projectileMeshRig as Tickable);
 
 //GAME PAD LIFE CYCLE MEDIATOR temporarly in line for new joystick inputs.
 //let gamePadHandlerLifecycleMediator = new GamePadHandlerLifeCycleMediator(horizontalAxis, verticalAxis, pitchAxis, rollAxis, gamePadHandlerHorizontal, gamePadHandlerVertical, gamePadHandlerPitch, gamePadHandlerRoll, ticker);
@@ -311,22 +334,6 @@ function animate() {
 //
 
 let started = false;
-
-/*
- * shoot a projectile
- */
-import Projectile from "./projectiles/projectile";
-import ProjectileMeshRig from "./projectiles/projectileMeshRig";
-const projectileGeometry = new THREE.BoxGeometry(1, 0.2, 0.2);
-const projectileColour = 0xFF0000;
-const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
-const projectileMesh = new THREE.Mesh(projectileGeometry, projectileMaterial);
-projectileMesh.position.copy(new THREE.Vector3(0,0,0));
-const projectileMover = new Mover();
-const projectile = new Projectile(projectileMover);
-const projectileMeshRig = new ProjectileMeshRig(projectileMover, projectileMesh);
-scene.add(projectileMesh);
-
 
 /*
  *start game
