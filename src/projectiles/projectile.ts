@@ -24,5 +24,12 @@ export default class Projectile {
 
     private constructor (mover: Mover) {
 	this.mover = mover;
+	const velocity: THREE.Vector3 = new THREE.Vector3(0,0,this.speed);
+	
+	this.mover.setVelocity(velocity);
     }
+
+    tick(deltaTime: number) {
+	deltaTime;
+	this.mover.tick(deltaTime);
 }
