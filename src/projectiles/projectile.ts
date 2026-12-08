@@ -14,13 +14,8 @@ import * as THREE from 'three';
 
 export default class Projectile {
     private damage: number = 10;
-    private colour: number = 0x00FF00;
-    private length: number = 10;
-    private width: number = 3;
-    private duration: number = 30000;
     private speed: number = 5;
     private mover: Mover
-    private geometry: THREE.PlaneGeometry;
 
     private constructor (mover: Mover) {
 	this.mover = mover;
@@ -32,4 +27,9 @@ export default class Projectile {
     tick(deltaTime: number) {
 	deltaTime;
 	this.mover.tick(deltaTime);
+    }
+
+    public getDamage():number {
+	return this.damage;
+    }
 }
