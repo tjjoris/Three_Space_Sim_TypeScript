@@ -1,3 +1,9 @@
+/*
+ * projectileBlueprint.ts
+ * @author: Luke Johnson
+ * this class stores stats for a projectile.
+ */
+
 export default class ProjectileBlueprint {
     private damage: number = 10;
     private length: number = 10;

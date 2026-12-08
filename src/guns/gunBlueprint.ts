@@ -1,3 +1,9 @@
+/*
+ * gunBlueprint.ts
+ * @author: Luke Johnson
+ * this class stores stats for a gun.
+ */
+
 import ProjectileBlueprint from "../projectiles/projectileBlueprint";
 
 export default class GunBluprint {
