@@ -7,7 +7,6 @@ export default class Mover extends THREE.Object3D implements Tickable {
     _rotationSpeed: THREE.Vector3;
 
     _velocity: THREE.Vector3;
-    _velocitySpeed: THREE.Vector3;
     _position: THREE.Vector3;
 
 
@@ -21,7 +20,6 @@ export default class Mover extends THREE.Object3D implements Tickable {
         this._rotationSpeed = new THREE.Vector3();
 
         this._velocity = new THREE.Vector3();
-        this._velocitySpeed = new THREE.Vector3();
         this._position = new THREE.Vector3();
 
         //set x rotation rate
@@ -33,11 +31,6 @@ export default class Mover extends THREE.Object3D implements Tickable {
         this._rotationSpeed.x = 0.5;
         this._rotationSpeed.y = 0.5;
         this._rotationSpeed.z = 0.5;
-
-        //set velocity speed
-        this._velocitySpeed.x = 0.5;
-        this._velocitySpeed.y = 0.5;
-        this._velocitySpeed.z = 0.5;
 
         this.verticalInversionNum = 1;
     }
@@ -52,10 +45,6 @@ export default class Mover extends THREE.Object3D implements Tickable {
         this.rotateY(this._rotationRate.y * (deltaTime));
         this.rotateZ(this._rotationRate.z * (deltaTime));
         this.translateZ(this._velocity.z * (deltaTime));
-
-        // if (this._velocity.x > 0) {
-        //     console.log("velocity x ", this._velocity.x);
-        // }
         this.translateY(this._velocity.y * (deltaTime));
         this.translateX(this._velocity.x * (deltaTime));
     }
