@@ -9,15 +9,16 @@
  * it has a getPos function needed by the ProjectileCollisionChecker.
  */
 
+import type Tickable from "../game/tickable";
 import Mover from '../movement/mover';
 import * as THREE from 'three';
 
-export default class Projectile {
+export default class Projectile implements Tickable{
     private damage: number = 10;
     private speed: number = 5;
     private mover: Mover
 
-    private constructor (mover: Mover) {
+    public constructor (mover: Mover) {
 	this.mover = mover;
 	const velocity: THREE.Vector3 = new THREE.Vector3(0,0,this.speed);
 	

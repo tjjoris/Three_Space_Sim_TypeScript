@@ -5,10 +5,11 @@
  * it is seperate from the projectile and mover so it's tick can happen seperately.
  */
 
+import type Tickable from "../game/tickable"
 import Mover from "../movement/mover";
 import * as THREE from 'three';
 
-export default class ProjectileMeshRig {
+export default class ProjectileMeshRig implements Tickable{
     private mover: Mover
     private mesh: THREE.Mesh;
 
