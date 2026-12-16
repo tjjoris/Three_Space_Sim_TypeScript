@@ -9,9 +9,14 @@ import type liveable from "./liveable";
 import type killable from "./killable";
 
 export default class Lifespan implements tickable, liveable, killable {
+    private durationRemaining: number = 2;
 
     public tick(deltaTime: number) {
 	deltaTime;
+	this.durationRemaining -= deltaTime;
+	if (this.durationRemaining < 0) {
+	    this.kill();
+	}
     };
 
    public isAlive() {

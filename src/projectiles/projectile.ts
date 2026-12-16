@@ -12,14 +12,17 @@
 import type Tickable from "../game/tickable";
 import Mover from '../movement/mover';
 import * as THREE from 'three';
+import Lifespan from "../healths/lifespan";
 
 export default class Projectile implements Tickable{
     private damage: number = 10;
     private speed: number = -5;
     private mover: Mover
+    private lifespan: Lifespan;
 
-    public constructor (mover: Mover) {
+    public constructor (mover: Mover, lifespan: Lifespan) {
 	this.mover = mover;
+	this.lifespan = lifespan;
 	const velocity: THREE.Vector3 = new THREE.Vector3(0,0,this.speed);
 	
 	this.mover.setVelocity(velocity);
@@ -28,6 +31,7 @@ export default class Projectile implements Tickable{
     tick(deltaTime: number) {
 	deltaTime;
 	this.mover.tick(deltaTime);
+	this.lifespan.tick(deltaTime);
     }
 
     public getDamage():number {

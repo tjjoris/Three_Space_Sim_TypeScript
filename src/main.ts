@@ -277,6 +277,7 @@ powerUpTicker.addPowerUp(powerUps[0]);
  * shoot a projectile
  */
 import Projectile from "./projectiles/projectile";
+import Lifespan from "./healths/lifespan";
 import ProjectileMeshRig from "./projectiles/projectileMeshRig";
 const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 const projectileColour = 0xFF0000;
@@ -284,7 +285,8 @@ const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour
 const projectileMesh = new THREE.Mesh(projectileGeometry, projectileMaterial);
 projectileMesh.position.copy(new THREE.Vector3(0,0,0));
 const projectileMover = new Mover();
-const projectile = new Projectile(projectileMover);
+const lifespan = new Lifespan();
+const projectile = new Projectile(projectileMover, lifespan);
 const projectileMeshRig = new ProjectileMeshRig(projectileMover, projectileMesh);
 scene.add(projectileMesh);
 
