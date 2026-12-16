@@ -688,7 +688,7 @@
       <w>261</w>
       <h>126</h>
     </coordinates>
-    <panel_attributes>Lifespan:Life:Tickable
+    <panel_attributes>Lifespan:Lifeable:Tickable:Killable
 -
 -maxDuration
 -timeElapsed
