@@ -277,6 +277,7 @@ powerUpTicker.addPowerUp(powerUps[0]);
  * shoot a projectile
  */
 import Projectile from "./projectiles/projectile";
+import TeamProjectiles from "./teams/teamProjectiles";
 import Lifespan from "./healths/lifespan";
 import ProjectileMeshRig from "./projectiles/projectileMeshRig";
 const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
@@ -288,6 +289,8 @@ const projectileMover = new Mover();
 const lifespan = new Lifespan();
 const projectile = new Projectile(projectileMover, lifespan);
 const projectileMeshRig = new ProjectileMeshRig(projectileMover, projectileMesh);
+const teamProjectiles = new TeamProjectiles();
+teamProjectiles.addProjectile(projectile);
 scene.add(projectileMesh);
 
 
@@ -306,8 +309,9 @@ ticker.addTickable(powerUpTicker as Tickable);
 //add bindings ticker from inputs factory.
 ticker.addTickable(inputsFactory.getBindingsTicker() as Tickable);
 //projectile tickers
-ticker.addTickable(projectile as Tickable);
+ticker.addTickable(teamProjectiles as Tickable);
 ticker.addTickable(projectileMeshRig as Tickable);
+
 
 //GAME PAD LIFE CYCLE MEDIATOR temporarly in line for new joystick inputs.
 //let gamePadHandlerLifecycleMediator = new GamePadHandlerLifeCycleMediator(horizontalAxis, verticalAxis, pitchAxis, rollAxis, gamePadHandlerHorizontal, gamePadHandlerVertical, gamePadHandlerPitch, gamePadHandlerRoll, ticker);

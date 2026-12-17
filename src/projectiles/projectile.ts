@@ -13,8 +13,9 @@ import type Tickable from "../game/tickable";
 import Mover from '../movement/mover';
 import * as THREE from 'three';
 import Lifespan from "../healths/lifespan";
+import type Killable from "../healths/killable";
 
-export default class Projectile implements Tickable{
+export default class Projectile implements Tickable, Killable {
     private damage: number = 10;
     private speed: number = -5;
     private mover: Mover
@@ -37,4 +38,13 @@ export default class Projectile implements Tickable{
     public getDamage():number {
 	return this.damage;
     }
+
+    public isAlive(): boolean {
+	return this.lifespan.isAlive();
+    }
+
+    public kill() {
+	this.lifespan.kill();
+    }
+
 }

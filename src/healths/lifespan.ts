@@ -10,7 +10,9 @@ import type killable from "./killable";
 
 export default class Lifespan implements tickable, liveable, killable {
     private durationRemaining: number = 2;
+    private alive: boolean = true;
 
+    //tick and count down the duration of the lifespan. call kill if it reaches 0.
     public tick(deltaTime: number) {
 	deltaTime;
 	this.durationRemaining -= deltaTime;
@@ -19,10 +21,13 @@ export default class Lifespan implements tickable, liveable, killable {
 	}
     };
 
-   public isAlive() {
-       return true;
+    //get alive
+   public isAlive(): boolean {
+       return this.alive;
    }
 
+   //set alive to false.
    public kill() {
+       this.alive = false;
    }
 }
