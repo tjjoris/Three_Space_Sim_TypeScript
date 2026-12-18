@@ -281,6 +281,8 @@ import TeamProjectiles from "./teams/teamProjectiles";
 import Lifespan from "./healths/lifespan";
 import ProjectileMeshRig from "./renderers/projectileMeshRig";
 import RendererRigsStorage from "./renderers/rendererRigsStorage";
+import GunPositioner from "./guns/gunPositioner";
+const gunPositioner = new GunPositioner(mover);
 const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 const projectileColour = 0xFF0000;
 const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
