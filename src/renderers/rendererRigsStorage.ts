@@ -42,10 +42,12 @@ export default class RendererRigsStorage implements Tickable{
 	    const projectileRig = this.projectileRigs[projectileRigsIndex];
 	    projectileRig.tick(deltaTime);
 	}
-	//purge projectile rigs.
+	//destroy and purge projectile rigs.
 	for (let projectileRigsIndex = 0; projectileRigsIndex < this.projectileRigs.length; projectileRigsIndex ++) {
 	    const projectileRig: ProjectileMeshRig = this.projectileRigs[projectileRigsIndex];
 	    if (!projectileRig.isAlive()) {
+		//destroy renderers.
+		projectileRig.destroyMesh();
 		//remove projectile rig from array.
 		this.projectileRigs.splice(projectileRigsIndex, 1);
 	    }

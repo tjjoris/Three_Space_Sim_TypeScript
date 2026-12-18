@@ -289,7 +289,7 @@ projectileMesh.position.copy(new THREE.Vector3(0,0,0));
 const projectileMover = new Mover();
 const lifespan = new Lifespan();
 const projectile = new Projectile(projectileMover, lifespan);
-const projectileMeshRig = new ProjectileMeshRig(projectileMover, projectileMesh, lifespan);
+const projectileMeshRig = new ProjectileMeshRig(scene, projectileMover, projectileMesh, lifespan);
 const teamProjectiles = new TeamProjectiles();
 teamProjectiles.addProjectile(projectile);
 scene.add(projectileMesh);
