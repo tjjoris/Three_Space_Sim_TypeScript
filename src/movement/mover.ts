@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import type Tickable from '../game/tickable';
+import type Positionable from "./positionable";
 
-export default class Mover extends THREE.Object3D implements Tickable {
+export default class Mover extends THREE.Object3D implements Tickable, Positionable {
     _rotation: THREE.Vector3;
     _rotationRate: THREE.Vector3;
     _rotationSpeed: THREE.Vector3;
@@ -51,6 +52,14 @@ export default class Mover extends THREE.Object3D implements Tickable {
 
     setRotationRate(value: THREE.Vector3) {
         this._rotationRate = value.clone();
+    }
+
+    getPosition(): THREE.Vector3 {
+	return this._position;
+    }
+
+    getRotation(): THREE.Vector3 {
+	return this._rotation;
     }
 
 }
