@@ -14,26 +14,26 @@ import TeamProjectiles from "../teams/teamProjectiles";
 import RendererRigsStorage from "../renderers/rendererRigsStorage";
 import Timer from "../timers/timer";
 import ProjectileSpawner from "../projectiles/projectileSpawner";
-import Projectile from "../projectiles/projectile";
-import type MeshRigable from "../renderers/meshRigable";
 import ProjectileMeshRig from "../renderers/projectileMeshRig";
+import Mover from "../movement/mover";
  
 export default class gun {
+    private shipMover: Mover;
     private gunPositioner: GunPositioner;
     private teamProjectiles : TeamProjectiles;
     private rendererRigsStorage: RendererRigsStorage;
     private gunTimer: Timer;
-    private gunTimerMax: number = 10;
     private projectileSpawner: ProjectileSpawner;
     private scene: THREE.Scene;
 
-    constructor (gunPositioner: GunPositioner, teamProjectiles: TeamProjectiles, rendererRigsStorage: RendererRigsStorage, projectileSpawner: ProjectileSpawner, scene: THREE.Scene) {
+    constructor (gunPositioner: GunPositioner, teamProjectiles: TeamProjectiles, rendererRigsStorage: RendererRigsStorage, projectileSpawner: ProjectileSpawner, scene: THREE.Scene, shipMover: Mover) {
 	this.gunPositioner = gunPositioner;
 	this.teamProjectiles = teamProjectiles;
 	this.rendererRigsStorage = rendererRigsStorage; 
 	this.gunTimer = new Timer(2, 0);	
 	this.projectileSpawner = projectileSpawner;
 	this.scene = scene;
+	this.shipMover = shipMover;
     }
 
     /*
@@ -55,7 +55,7 @@ export default class gun {
 	}
 	console.log("gun ready");
 	this.gunTimer.reset();
-	let projectileObj = this.projectileSpawner.spawnProjectile(this.gunPositioner);
+	let projectileObj = this.projectileSpawner.spawnProjectile(this.gunPositioner, this.shipMover.getWorldVelocity());
 	this.teamProjectiles.addProjectile(projectileObj.projectile);
 	let projectileMeshRig = new ProjectileMeshRig(this.scene, projectileObj.projectileMover, projectileObj.projectileMesh, projectileObj.lifespan);
 	this.rendererRigsStorage.addProjectileRig(projectileMeshRig);

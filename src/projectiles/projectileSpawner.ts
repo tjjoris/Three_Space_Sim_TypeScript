@@ -15,7 +15,7 @@ import Projectile from "../projectiles/projectile";
 export default class ProjectileSpawner {
 
 
-    spawnProjectile (gunPositioner: GunPositioner): { projectile: Projectile, projectileMesh: THREE.Mesh, projectileMover: Mover, lifespan: Lifespan} {
+    spawnProjectile (gunPositioner: GunPositioner, velocity: THREE.Vector3): { projectile: Projectile, projectileMesh: THREE.Mesh, projectileMover: Mover, lifespan: Lifespan} {
 	const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 	const projectileColour = 0xFF0000;
 	const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
@@ -24,6 +24,9 @@ export default class ProjectileSpawner {
 	const projectileMover = new Mover();
 	projectileMover.setPosition(gunPositioner.position);
 	projectileMover.setQuaternion(gunPositioner.quaternion);
+	const projectileVelocity = new THREE.Vector3(-1, 0, 0);
+	projectileVelocity.add(velocity);
+	projectileMover.setVelocity(projectileVelocity);
 	const lifespan = new Lifespan();
 	const projectile = new Projectile(projectileMover, lifespan);
 	return { projectile: projectile, projectileMesh: projectileMesh, projectileMover: projectileMover, lifespan: lifespan };

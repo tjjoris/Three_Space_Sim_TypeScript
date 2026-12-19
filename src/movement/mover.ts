@@ -47,6 +47,14 @@ export default class Mover extends THREE.Object3D implements Tickable, Positiona
         this._velocity = velocity;
     }
 
+    getWorldVelocity(): THREE.Vector3 {
+	return this._velocity;
+    }
+
+    addVelocity(velocity: THREE.Vector3) {
+	this._velocity.add(velocity);
+    }
+
     tick(deltaTime: number) {
         //rotate
         this.rotateX(this._rotationRate.x * (deltaTime));
