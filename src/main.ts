@@ -300,7 +300,7 @@ scene.add(projectileMesh);
 const rendererRigsStorage = new RendererRigsStorage();
 rendererRigsStorage.addProjectileRig(projectileMeshRig);
 const projectileSpawner = new ProjectileSpawner();
-const gun = new Gun(gunPositioner, teamProjectiles, rendererRigsStorage, projectileSpawner);
+const gun = new Gun(gunPositioner, teamProjectiles, rendererRigsStorage, projectileSpawner, scene);
 
 
 /*

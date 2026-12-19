@@ -7,26 +7,33 @@
  * it has a button, where it gets if the gun is shooting or not.
  * it has a reference to projectile storage which it needs for spawning projectiles.
  */
+
+import * as THREE from "three";
 import GunPositioner from "./gunPositioner";
-import ProjectileStorage from "../teams/teamProjectiles";
+import TeamProjectiles from "../teams/teamProjectiles";
 import RendererRigsStorage from "../renderers/rendererRigsStorage";
 import Timer from "../timers/timer";
 import ProjectileSpawner from "../projectiles/projectileSpawner";
+import Projectile from "../projectiles/projectile";
+import type MeshRigable from "../renderers/meshRigable";
+import ProjectileMeshRig from "../renderers/projectileMeshRig";
  
 export default class gun {
     private gunPositioner: GunPositioner;
-    private projectileStorage: ProjectileStorage;
+    private teamProjectiles : TeamProjectiles;
     private rendererRigsStorage: RendererRigsStorage;
     private gunTimer: Timer;
     private gunTimerMax: number = 10;
     private projectileSpawner: ProjectileSpawner;
+    private scene: THREE.Scene;
 
-    constructor (gunPositioner: GunPositioner, projectileStorage: ProjectileStorage, rendererRigsStorage: RendererRigsStorage, projectileSpawner: ProjectileSpawner) {
+    constructor (gunPositioner: GunPositioner, teamProjectiles: TeamProjectiles, rendererRigsStorage: RendererRigsStorage, projectileSpawner: ProjectileSpawner, scene: THREE.Scene) {
 	this.gunPositioner = gunPositioner;
-	this.projectileStorage = projectileStorage;
+	this.teamProjectiles = teamProjectiles;
 	this.rendererRigsStorage = rendererRigsStorage; 
 	this.gunTimer = new Timer(2, 0);	
 	this.projectileSpawner = projectileSpawner;
+	this.scene = scene;
     }
 
     /*
@@ -48,8 +55,11 @@ export default class gun {
 	}
 	console.log("gun ready");
 	this.gunTimer.reset();
-	this.projectileSpawner.spawnProjectile(this.gunPositioner);
-	
+	let projectileObj = this.projectileSpawner.spawnProjectile(this.gunPositioner);
+	this.teamProjectiles.addProjectile(projectileObj.projectile);
+	let projectileMeshRig = new ProjectileMeshRig(this.scene, projectileObj.projectileMover, projectileObj.projectileMesh, projectileObj.lifespan);
+	this.rendererRigsStorage.addProjectileRig(projectileMeshRig);
+	this.scene.add(projectileObj.projectileMesh);
 	//spawn projectile
 	//spawn projectile mover
 	//spwan projectile geometry

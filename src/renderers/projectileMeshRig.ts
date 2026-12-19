@@ -5,13 +5,13 @@
  * it is seperate from the projectile and mover so it's tick can happen seperately.
  */
 
-import type Tickable from "../game/tickable"
 import Mover from "../movement/mover";
 import * as THREE from 'three';
 import Lifespan from "../healths/lifespan";
 import type MeshDestroyable from "./meshDestroyable";
+import type MeshRigable from "./meshRigable";
 
-export default class ProjectileMeshRig implements Tickable, MeshDestroyable{
+export default class ProjectileMeshRig implements MeshDestroyable, MeshRigable{
     private mover: Mover
     private mesh: THREE.Mesh;
     private lifespan: Lifespan;
@@ -25,8 +25,7 @@ export default class ProjectileMeshRig implements Tickable, MeshDestroyable{
 
     }
 
-    public tick(deltaTime:number) {
-	deltaTime;
+    public update() {
 	this.mesh.position.copy(this.mover.position);
     }
 

@@ -15,14 +15,16 @@ import Projectile from "../projectiles/projectile";
 export default class ProjectileSpawner {
 
 
-    spawnProjectile (gunPositioner: GunPositioner) {
+    spawnProjectile (gunPositioner: GunPositioner): { projectile: Projectile, projectileMesh: THREE.Mesh, projectileMover: Mover, lifespan: Lifespan} {
 	const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 	const projectileColour = 0xFF0000;
 	const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
 	const projectileMesh = new THREE.Mesh(projectileGeometry, projectileMaterial);
 	const projectileMover = new Mover();
+	projectileMover.setPosition(gunPositioner.position);
+	projectileMover.setQuaternion(gunPositioner.quaternion);
 	const lifespan = new Lifespan();
 	const projectile = new Projectile(projectileMover, lifespan);
-	return { projectile, projectileMesh };
+	return { projectile: projectile, projectileMesh: projectileMesh, projectileMover: projectileMover, lifespan: lifespan };
     }
 }

@@ -22,7 +22,6 @@ export default class TeamProjectiles implements tickable {
 	//loop all projectiles and tick them.
 	for (let projectilesIndex = 0; projectilesIndex < this.projectiles.length; projectilesIndex ++) {
 	    const projectilesElement = this.projectiles[projectilesIndex];
-	console.log("projectile in loop ", projectilesElement);
 	    projectilesElement.tick(deltaTime);
 	}
 	//prune projectiles array of dead projectiles
