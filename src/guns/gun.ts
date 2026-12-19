@@ -10,19 +10,20 @@
 import GunPositioner from "./gunPositioner";
 import ProjectileStorage from "../teams/teamProjectiles";
 import RendererRigsStorage from "../renderers/rendererRigsStorage";
+import Timer from "../timers/timer";
  
 export default class gun {
     private gunPositioner: GunPositioner;
     private projectileStorage: ProjectileStorage;
     private rendererRigsStorage: RendererRigsStorage;
-    private gunTimer: number = 0;
+    private gunTimer: Timer;
     private gunTimerMax: number = 10;
 
     constructor (gunPositioner: GunPositioner, projectileStorage: ProjectileStorage, rendererRigsStorage: RendererRigsStorage) {
 	this.gunPositioner = gunPositioner;
 	this.projectileStorage = projectileStorage;
 	this.rendererRigsStorage = rendererRigsStorage; 
-	
+	this.gunTimer = new Timer(2, 0);	
     }
 
     /*
@@ -37,6 +38,14 @@ export default class gun {
 	//TODO: AUTO AIM CHECK
 	//TODO: BUTTON CHECK
 	//TODO: check if gun can shoot
+	//check gun timer
+	if (!this.gunTimer.isReady()) {
+	    this.gunTimer.tick(deltaTime);
+	    return;
+	}
+	console.log("gun ready");
+	this.gunTimer.reset();
+	
 	//spawn projectile
 	//spawn projectile mover
 	//spwan projectile geometry

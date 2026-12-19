@@ -282,6 +282,7 @@ import Lifespan from "./healths/lifespan";
 import ProjectileMeshRig from "./renderers/projectileMeshRig";
 import RendererRigsStorage from "./renderers/rendererRigsStorage";
 import GunPositioner from "./guns/gunPositioner";
+import Gun from "./guns/gun";
 const gunPositioner = new GunPositioner(mover);
 const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 const projectileColour = 0xFF0000;
@@ -297,6 +298,7 @@ teamProjectiles.addProjectile(projectile);
 scene.add(projectileMesh);
 const rendererRigsStorage = new RendererRigsStorage();
 rendererRigsStorage.addProjectileRig(projectileMeshRig);
+const gun = new Gun(gunPositioner, teamProjectiles, rendererRigsStorage);
 
 
 /*
@@ -313,6 +315,10 @@ ticker.addTickable(dustHandler as Tickable);
 ticker.addTickable(powerUpTicker as Tickable);
 //add bindings ticker from inputs factory.
 ticker.addTickable(inputsFactory.getBindingsTicker() as Tickable);
+//gun positioner
+ticker.addTickable(gunPositioner as Tickable);
+//gun
+ticker.addTickable(gun as Tickable);
 //projectile tickers
 ticker.addTickable(teamProjectiles as Tickable);
 ticker.addTickable(rendererRigsStorage as Tickable);
