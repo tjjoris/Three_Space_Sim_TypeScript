@@ -23,7 +23,8 @@ export default class GunPositioner extends THREE.Object3D implements Tickable {
 	deltaTime;
 	this.position.copy(this.shipMover.position);
 	this.quaternion.copy(this.shipMover.quaternion);
-	this.position.add(this.gunOffset);
+	const gunOffsetWithRotation: THREE.Vector3 = this.gunOffset.clone().applyQuaternion(this.shipMover.quaternion);
+	this.position.add(gunOffsetWithRotation);
     }
     
 }
