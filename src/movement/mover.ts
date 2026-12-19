@@ -36,6 +36,13 @@ export default class Mover extends THREE.Object3D implements Tickable, Positiona
         this.verticalInversionNum = 1;
     }
 
+    public setPosition(position: THREE.Vector3) {
+	this.position.copy(position);
+    }
+
+    public setQuaternion(quaternion: THREE.Quaternion) {
+	this.quaternion.copy(quaternion);
+    }
     setVelocity(velocity: THREE.Vector3) {
         this._velocity = velocity;
     }

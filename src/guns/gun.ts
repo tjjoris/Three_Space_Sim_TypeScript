@@ -11,6 +11,7 @@ import GunPositioner from "./gunPositioner";
 import ProjectileStorage from "../teams/teamProjectiles";
 import RendererRigsStorage from "../renderers/rendererRigsStorage";
 import Timer from "../timers/timer";
+import ProjectileSpawner from "../projectiles/projectileSpawner";
  
 export default class gun {
     private gunPositioner: GunPositioner;
@@ -18,12 +19,14 @@ export default class gun {
     private rendererRigsStorage: RendererRigsStorage;
     private gunTimer: Timer;
     private gunTimerMax: number = 10;
+    private projectileSpawner: ProjectileSpawner;
 
-    constructor (gunPositioner: GunPositioner, projectileStorage: ProjectileStorage, rendererRigsStorage: RendererRigsStorage) {
+    constructor (gunPositioner: GunPositioner, projectileStorage: ProjectileStorage, rendererRigsStorage: RendererRigsStorage, projectileSpawner: ProjectileSpawner) {
 	this.gunPositioner = gunPositioner;
 	this.projectileStorage = projectileStorage;
 	this.rendererRigsStorage = rendererRigsStorage; 
 	this.gunTimer = new Timer(2, 0);	
+	this.projectileSpawner = projectileSpawner;
     }
 
     /*
@@ -45,6 +48,7 @@ export default class gun {
 	}
 	console.log("gun ready");
 	this.gunTimer.reset();
+	this.projectileSpawner.spawnProjectile(this.gunPositioner);
 	
 	//spawn projectile
 	//spawn projectile mover

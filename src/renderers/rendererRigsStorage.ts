@@ -36,7 +36,6 @@ export default class RendererRigsStorage implements Tickable{
 	    const cameraRig = this.cameraRigs[cameraRigsIndex];
 	    cameraRig.tick(deltaTime);
 	}
-	console.log("lenght ", this.projectileRigs.length);
 	//tick projectile rigs.
 	for (let projectileRigsIndex = 0; projectileRigsIndex < this.projectileRigs.length; projectileRigsIndex ++) {
 	    const projectileRig = this.projectileRigs[projectileRigsIndex];

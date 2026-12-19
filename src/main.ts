@@ -283,6 +283,7 @@ import ProjectileMeshRig from "./renderers/projectileMeshRig";
 import RendererRigsStorage from "./renderers/rendererRigsStorage";
 import GunPositioner from "./guns/gunPositioner";
 import Gun from "./guns/gun";
+import ProjectileSpawner from "./projectiles/projectileSpawner";
 const gunPositioner = new GunPositioner(mover);
 const projectileGeometry = new THREE.BoxGeometry(0.2, 0.2, 1.2);
 const projectileColour = 0xFF0000;
@@ -298,7 +299,8 @@ teamProjectiles.addProjectile(projectile);
 scene.add(projectileMesh);
 const rendererRigsStorage = new RendererRigsStorage();
 rendererRigsStorage.addProjectileRig(projectileMeshRig);
-const gun = new Gun(gunPositioner, teamProjectiles, rendererRigsStorage);
+const projectileSpawner = new ProjectileSpawner();
+const gun = new Gun(gunPositioner, teamProjectiles, rendererRigsStorage, projectileSpawner);
 
 
 /*
