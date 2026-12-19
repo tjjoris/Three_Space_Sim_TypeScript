@@ -11,7 +11,6 @@
 
 import type Tickable from "../game/tickable";
 import Mover from '../movement/mover';
-import * as THREE from 'three';
 import Lifespan from "../healths/lifespan";
 import type Killable from "../healths/killable";
 

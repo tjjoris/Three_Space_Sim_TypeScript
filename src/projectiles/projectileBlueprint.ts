@@ -23,7 +23,7 @@ export default class ProjectileBlueprint {
     public getColour(): number {
 	return this.colour;
     }
-    pulblic getDuration(): number {
+    public getDuration(): number {
 	return this.duration;
     }
 }
