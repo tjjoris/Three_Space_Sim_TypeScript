@@ -20,6 +20,7 @@ export default class ProjectileSpawner {
 	const projectileColour = 0xFF0000;
 	const projectileMaterial = new THREE.MeshBasicMaterial({ color: projectileColour });
 	const projectileMesh = new THREE.Mesh(projectileGeometry, projectileMaterial);
+	projectileMesh.quaternion.copy(gunPositioner.quaternion);
 	const projectileMover = new Mover();
 	projectileMover.setPosition(gunPositioner.position);
 	projectileMover.setQuaternion(gunPositioner.quaternion);
