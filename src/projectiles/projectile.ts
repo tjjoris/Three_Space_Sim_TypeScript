@@ -17,16 +17,13 @@ import type Killable from "../healths/killable";
 
 export default class Projectile implements Tickable, Killable {
     private damage: number = 10;
-    private speed: number = -5;
     private mover: Mover
     private lifespan: Lifespan;
 
     public constructor (mover: Mover, lifespan: Lifespan) {
 	this.mover = mover;
 	this.lifespan = lifespan;
-	const velocity: THREE.Vector3 = new THREE.Vector3(0,0,this.speed);
 	
-	this.mover.setVelocity(velocity);
     }
 
     tick(deltaTime: number) {
