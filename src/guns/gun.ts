@@ -2,6 +2,50 @@
  * gun.ts
  * @Author: Luke Johnson
  * this is the gun class, it spawns projectiles if it is shooting.
- * it is passed and stores a blueprint
- * it has a mover which is the ship, and it has an offset.
- * /
+ * it stores a blueprint
+ * it has a gun positioner where it gets the position of the gun.
+ * it has a button, where it gets if the gun is shooting or not.
+ * it has a reference to projectile storage which it needs for spawning projectiles.
+ */
+import GunPositioner from "./gunPositioner";
+import ProjectileStorage from "../teams/teamProjectiles";
+import RendererRigsStorage from "../renderers/rendererRigsStorage";
+ 
+export default class gun {
+    private gunPositioner: GunPositioner;
+    private projectileStorage: ProjectileStorage;
+    private rendererRigsStorage: RendererRigsStorage;
+    private gunTimer: number = 0;
+    private gunTimerMax: number = 10;
+
+    constructor (gunPositioner: GunPositioner, projectileStorage: ProjectileStorage, rendererRigsStorage: RendererRigsStorage) {
+	this.gunPositioner = gunPositioner;
+	this.projectileStorage = projectileStorage;
+	this.rendererRigsStorage = rendererRigsStorage; 
+	
+    }
+
+    /*
+     * tick
+     * if the button is auto aim it checks if it is autoaimable and passes it the proper aim elements.
+     * this checks if the button is shooting.
+     * it then checks if the gun can shoot.
+     * then spwans a projectile.
+     */
+    tick(deltaTime: number) {
+	deltaTime;
+	//TODO: AUTO AIM CHECK
+	//TODO: BUTTON CHECK
+	//TODO: check if gun can shoot
+	//spawn projectile
+	//spawn projectile mover
+	//spwan projectile geometry
+	//spwan projectile material
+	//spawn projectile renderer rig
+	//add projectile mesh to scene
+	//add projectile mover to projectile storage
+	//add projectile mesh rig to render rig storage
+	
+    }
+}
+
