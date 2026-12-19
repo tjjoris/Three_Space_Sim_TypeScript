@@ -55,7 +55,6 @@ export default class gun {
 	}
 	this.gunTimer.reset();
 	let projectileObj = this.projectileSpawner.spawnProjectile(this.gunPositioner, this.shipMover.getWorldVelocity());
-	console.log("ship world velocity for proj ", this.shipMover.getWorldVelocity());
 	this.teamProjectiles.addProjectile(projectileObj.projectile);
 	let projectileMeshRig = new ProjectileMeshRig(this.scene, projectileObj.projectileMover, projectileObj.projectileMesh, projectileObj.lifespan);
 	this.rendererRigsStorage.addProjectileRig(projectileMeshRig);

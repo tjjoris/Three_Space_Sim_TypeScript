@@ -37,7 +37,6 @@ export default class ProjectileMeshRig implements MeshDestroyable, MeshRigable{
      *dispose of the mesh from the scene.
      */
     public destroyMesh() {
-	console.log("destory mesh");
 	//remove mesh from scene
 	this.scene.remove(this.mesh);
 	//dispose geometry

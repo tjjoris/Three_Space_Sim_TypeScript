@@ -31,7 +31,6 @@ export default class Mover extends THREE.Object3D implements Tickable{
         this._rotationSpeed.z = 0.5;
 
         this.verticalInversionNum = 1;
-	console.log("constructor vel ", this._velocity);
     }
 
     public setPosition(position: THREE.Vector3) {

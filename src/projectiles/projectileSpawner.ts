@@ -26,11 +26,9 @@ export default class ProjectileSpawner {
 	projectileMover.setQuaternion(gunPositioner.quaternion);
 	const projectileVelocity = new THREE.Vector3(0, 0, -5);
 	projectileVelocity.add(shipVelocity);
-	console.log("vel to set ", projectileVelocity);
 	projectileMover.setVelocity(projectileVelocity);
 	const lifespan = new Lifespan();
 	const projectile = new Projectile(projectileMover, lifespan);
-	console.log("proj vel ", projectileMover.getVelocity());
 	return { projectile: projectile, projectileMesh: projectileMesh, projectileMover: projectileMover, lifespan: lifespan };
     }
 }
